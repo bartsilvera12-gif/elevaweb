@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import MaintenanceGate from "@/components/MaintenanceGate";
 
 export const dynamic = "force-static";
 
@@ -29,6 +30,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Suspense>
         <main>{children}</main>
         <Footer />
+        <Suspense fallback={null}>
+          <MaintenanceGate />
+        </Suspense>
       </body>
     </html>
   );
