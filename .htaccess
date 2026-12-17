@@ -1,0 +1,18 @@
+# Hostinger publica la rama main tal cual en public_html.
+# El sitio compilado (npm run build) vive en dist/, que la GitHub Action
+# regenera y commitea en main en cada push. Aca servimos todo desde dist/.
+
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+RewriteEngine On
+
+# /ruta -> /ruta/ cuando dist/ruta es una carpeta (Next export usa trailingSlash).
+# Va antes del rewrite para que la URL publica no muestre /dist/.
+RewriteCond %{REQUEST_URI} !^/dist/
+RewriteCond %{DOCUMENT_ROOT}/dist%{REQUEST_URI} -d
+RewriteRule ^(.*[^/])$ /$1/ [R=301,L]
+
+# Todo lo que no este ya dentro de dist/ se sirve desde dist/
+# (el codigo fuente del repo queda inaccesible desde la web).
+RewriteCond %{REQUEST_URI} !^/dist/
+RewriteRule ^(.*)$ /dist/$1 [L]
