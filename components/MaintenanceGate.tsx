@@ -4,7 +4,7 @@ import Image from "next/image";
 
 // Flag hardcodeada: para desactivarlo hay que cambiar esto a false y rebuildar.
 // El admin puede entrar siempre; el resto del sitio ve el cartel.
-const MAINTENANCE_ON = true;
+const MAINTENANCE_ON = false;
 const BYPASS = ["/admin", "/ingresar"];
 
 export default function MaintenanceGate() {
